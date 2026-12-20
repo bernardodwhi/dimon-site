@@ -52,7 +52,7 @@ em{font-style:normal}
 
 /* ---------- cabeçalho ---------- */
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 var(--pad);transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent}
-.top.rolou{background:rgba(18,17,15,.92);border-bottom-color:var(--line)}
+.top.rolou{background:#12110F;border-bottom-color:var(--line)}
 .marca{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;padding:14px 0}
 .marca svg{display:block;height:22px;width:auto}
 .nav{display:flex;gap:clamp(18px,3vw,40px)}
