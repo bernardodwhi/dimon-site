@@ -51,8 +51,17 @@ em{font-style:normal}
 @media (prefers-reduced-motion:reduce){.pilula svg{transition:none}.pilula:hover svg{transform:none}}
 
 /* ---------- cabeçalho ---------- */
-.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 var(--pad);transition:background-color .25s,border-color .25s;border-bottom:1px solid transparent}
-.top.rolou{background:#12110F;border-bottom-color:var(--line)}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 var(--pad);transition:transform .32s cubic-bezier(.2,.7,.2,1),height .25s,background-color .25s,border-color .25s;border-bottom:1px solid transparent}
+/* depois da abertura: opaco, com a linha fina, e mais baixo */
+.top.rolou{height:60px;background:#12110F;border-bottom-color:var(--line)}
+.top .pilula{transition:background-color .2s,color .2s,border-color .2s,min-height .25s,padding .25s}
+.top .pilula i{transition:width .25s,height .25s}
+.top.rolou .pilula{min-height:44px;padding:4px 4px 4px 18px}
+.top.rolou .pilula i{width:34px;height:34px}
+/* some quando a página desce e volta ao primeiro gesto para cima (app.js põe e tira a classe).
+   Ao sair, a troca de altura e de fundo espera o cabeçalho estar fora da tela, para não piscar. */
+.top.recolhe{transform:translateY(-100%);transition:transform .26s cubic-bezier(.5,0,.8,.4),height 0s .26s,background-color 0s .26s,border-color 0s .26s}
+@media (prefers-reduced-motion:reduce){.top,.top.recolhe,.top .pilula,.top .pilula i{transition:none}.top.recolhe{transform:none}}
 .marca{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;padding:14px 0}
 .marca svg{display:block;height:22px;width:auto}
 .nav{display:flex;gap:clamp(18px,3vw,40px)}
@@ -269,7 +278,8 @@ html:not(.js) .nav a[href="#pecas"]{display:none}
   /* telas estreitas: três prateleiras, e a cena fica quase quadrada */
   .prateleira canvas{height:max(340px,104vw)}
   .top{height:66px}
-  .top .pilula{min-height:44px;padding:4px 4px 4px 16px;font-size:.9rem;gap:10px}
+  .top.rolou{height:56px}
+  .top .pilula,.top.rolou .pilula{min-height:44px;padding:4px 4px 4px 16px;font-size:.9rem;gap:10px}
   .top .pilula i{width:34px;height:34px}
   .manifesto-pe{grid-template-columns:1fr}
   .foot-cols{grid-template-columns:1fr}

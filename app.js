@@ -6,12 +6,37 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* cabeçalho ganha fundo depois do topo */
+  /* cabeçalho: depois do topo ganha fundo e encolhe; some quando a página desce e volta ao primeiro gesto para cima.
+     Fica sempre à vista no topo da página, com o foco do teclado dentro dele, com uma ficha aberta
+     e para quem pede menos movimento. */
   var top = $('#top');
   /* a dica do topo sai assim que a página rola: com o palco preso, ela passaria por cima dos cartões */
   var dica = $('#dica');
-  function onScroll() { top.classList.toggle('rolou', window.scrollY > 40); if (dica) dica.classList.toggle('some', window.scrollY > 60); }
+  var TOPO = 40, FOLGA_DESCE = 10, FOLGA_SOBE = 4;   /* px: as folgas evitam que o tremor do dedo faça o cabeçalho piscar */
+  var yAntes = Math.max(0, window.scrollY), yVirada = yAntes, descendo = false;
+  function focoNoTopo() {
+    var a = document.activeElement;
+    if (!a || a === document.body || !top.contains(a)) return false;
+    try { return a.matches(':focus-visible'); } catch (e) { return true; }
+  }
+  function onScroll() {
+    /* o elástico do fim da página (iOS) não conta como subida */
+    var y = Math.min(Math.max(0, window.scrollY), Math.max(0, doc.scrollHeight - window.innerHeight));
+    top.classList.toggle('rolou', y > TOPO);
+    if (dica) dica.classList.toggle('some', y > 60);
+    /* o sentido conta desde a última virada, também dentro do topo: quem desce do alto da página
+       vê o cabeçalho sair de uma vez, sem a faixa opaca aparecer antes */
+    if (y !== yAntes && (y > yAntes) !== descendo) { descendo = y > yAntes; yVirada = yAntes; }
+    if (reduce || y <= TOPO || focoNoTopo()) top.classList.remove('recolhe');
+    else if (!doc.classList.contains('ficha-aberta') && y !== yAntes) {
+      if (descendo && y - yVirada > FOLGA_DESCE) top.classList.add('recolhe');
+      else if (!descendo && yVirada - y > FOLGA_SOBE) top.classList.remove('recolhe');
+    }
+    yAntes = y;
+  }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  /* quem chega ao cabeçalho pelo teclado o traz de volta */
+  top.addEventListener('focusin', function () { if (focoNoTopo()) top.classList.remove('recolhe'); });
 
   /* fichas dos projetos: abrem pelo clique num cartaz da hélice, pelo botão do Ateliê e pelas linhas de Peças */
   var fichas = null;
